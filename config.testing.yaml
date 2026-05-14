@@ -1,0 +1,20 @@
+listen: ":8080"
+upstream: "http://api:8080"
+api_key_header: "Authorization"
+
+rules:
+  - path: "/test/client1/**"
+    keys:
+      - "${CLIENT1_KEY}"
+      
+  - path: "/test/client2/**"
+    keys:
+      - "${CLIENT2_KEY}"
+      
+  - path: "/api/**"
+    keys:
+      - "${CLIENT1_KEY}"
+      - "${CLIENT2_KEY}"
+
+public_paths:
+  - "/health"
